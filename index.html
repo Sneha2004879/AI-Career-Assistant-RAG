@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Career Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="center-box">
+
+    <!-- Title -->
+    <h1 class="title">AI Career Assistant</h1>
+
+    <!-- Description -->
+    <p class="subtitle" style="text-align:center; max-width:400px;">
+        Welcome to your smart career guide 🚀  
+        Login to begin your journey towards a better future.
+    </p>
+
+    <!-- Login Box -->
+    <div class="form-box login-box">
+        <h2>Login</h2>
+
+        <input type="text" id="name" placeholder="Full Name">
+
+        <input type="email" id="email" placeholder="Email">
+
+        <input type="password" id="password" placeholder="Password">
+
+        <button onclick="login()">Login</button>
+    </div>
+
+</div>
+
+<script>
+
+function login() {
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value.trim();
+
+    if (!name || !email || !password) {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+    if (!email.match(emailPattern)) {
+        alert("Enter a valid email!");
+        return;
+    }
+
+    if (password.length < 6) {
+        alert("Password must be at least 6 characters!");
+        return;
+    }
+
+    window.location.href = "dashboard.html";
+}
+
+</script>
+
+</body>
+</html>

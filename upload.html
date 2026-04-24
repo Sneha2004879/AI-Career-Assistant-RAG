@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Resume</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>AI Career Assistant</h2>
+</div>
+
+<div class="center-box">
+
+    <div class="form-box">
+        <h2>📄 Upload Resume</h2>
+
+        <input type="file" id="file" accept=".pdf,.doc,.docx">
+
+        <button onclick="uploadFile()">Analyze Resume</button>
+
+        <p id="status"></p>
+    </div>
+
+</div>
+
+<script>
+async function uploadFile() {
+
+    let fileInput = document.getElementById("file");
+    let status = document.getElementById("status");
+
+    if (fileInput.files.length === 0) {
+        alert("Please select a file first!");
+        return;
+    }
+
+    let file = fileInput.files[0];
+
+    status.innerText = "Analyzing resume... ⏳";
+
+    let formData = new FormData();
+    formData.append("file", file);
+
+    try {
+        let res = await fetch("http://127.0.0.1:5000/analyze", {
+            method: "POST",
+            body: formData
+        });
+
+        let data = await res.json();
+
+        // save result for result page
+        localStorage.setItem("result", JSON.stringify(data));
+
+        status.innerText = "Analysis Complete ✔";
+
+        // redirect
+        window.location.href = "result.html";
+
+    } catch (error) {
+        console.log(error);
+        status.innerText = "Error in analysis ❌";
+    }
+}
+</script>
+
+</body>
+</html>

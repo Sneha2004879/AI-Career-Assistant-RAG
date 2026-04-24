@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resume Analysis Result</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>AI Career Assistant</h2>
+
+    <div>
+        <a href="dashboard.html">Home</a>
+        <a href="upload.html">Upload</a>
+        <a href="chatbot.html">Chatbot</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="result-box">
+
+        <h2>📊 Resume Analysis Report</h2>
+
+        <div id="output"></div>
+
+        <button onclick="goBack()">⬅ Back to Dashboard</button>
+
+    </div>
+
+</div>
+
+<script>
+
+function goBack(){
+    window.location.href = "dashboard.html";
+}
+
+// GET RESULT
+let data = localStorage.getItem("result");
+
+if(!data){
+    document.getElementById("output").innerHTML = `
+        <p style="color:#ccc;">No resume uploaded yet.</p>
+    `;
+}
+else {
+
+    let result = JSON.parse(data);
+
+    document.getElementById("output").innerHTML = `
+    
+    <div style="text-align:left; line-height:1.8">
+
+        <h3>🎯 Best Role: ${result.best_role}</h3>
+
+        <h4>📊 Scores:</h4>
+        <pre>${JSON.stringify(result.scores, null, 2)}</pre>
+
+        <h4>❌ Missing Skills:</h4>
+        <p>${result.missing_skills.join(", ")}</p>
+
+        <hr>
+
+        <h3>💡 AI Suggestions</h3>
+
+        <ul>
+            <li>Build 2–3 real projects</li>
+            <li>Add GitHub profile</li>
+            <li>Improve resume formatting</li>
+            <li>Focus on ${result.best_role} skills</li>
+        </ul>
+
+    </div>
+    `;
+}
+
+</script>
+
+</body>
+</html>

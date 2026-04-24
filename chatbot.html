@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Chatbot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <h2>AI Career Assistant</h2>
+
+    <div>
+        <a href="dashboard.html">Home</a>
+        <a href="upload.html">Upload</a>
+    </div>
+</div>
+
+<!-- Heading -->
+<p class="welcome" style="margin-top:20px;">
+    Ask career-related questions 🚀
+</p>
+
+<!-- CHAT UI -->
+<div class="chat-container">
+
+    <!-- CHAT BOX -->
+    <div class="chat-box" id="chatBox">
+        <div class="bot-msg">👋 Hello! Ask me anything about your career.</div>
+    </div>
+
+    <!-- INPUT -->
+    <div class="chat-input">
+        <input type="text" id="msg" placeholder="Type your question...">
+        <button onclick="sendMsg()">Send</button>
+    </div>
+
+</div>
+
+<!-- JS -->
+<script src="chatbot.js"></script>
+
+</body>
+</html>
